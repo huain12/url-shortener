@@ -24,7 +24,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Is this URL shortener free?","acceptedAnswer":{"@type":"Answer","text":"Yes. LinkShort is completely free and needs no sign-up. Paste a long URL and get a short link instantly."}},
-{"@type":"Question","name":"Do short links work for everyone?","acceptedAnswer":{"@type":"Answer","text":"Yes. The destination is encoded inside the short link itself, so it opens in any browser without a server database."}},
+{"@type":"Question","name":"Do short links work for everyone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Short links are created through is.gd, so they are truly short (like https://is.gd/abc123) and open in any browser."}},
 {"@type":"Question","name":"Can I create a QR code for my short link?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every short link gets a QR code you can download as a PNG image."}},
 {"@type":"Question","name":"Can I shorten many links at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use the bulk shortener to paste multiple URLs, one per line, and shorten them all together."}}
 ]}
@@ -200,11 +200,11 @@ footer{border-top:1px solid var(--border);margin-top:60px;padding:30px 20px;text
         </div>
         <div class="options">
           <div>
-            <label for="alias">Custom alias (optional, this browser only)</label>
-            <input type="text" id="alias" placeholder="my-link" maxlength="40" pattern="[A-Za-z0-9\-_]+">
+            <label for="alias">Custom alias (optional, if available on is.gd)</label>
+            <input type="text" id="alias" placeholder="my-link (min 5 characters)" minlength="5" maxlength="30" pattern="[A-Za-z0-9\-_]+">
           </div>
           <div>
-            <label for="expiry">Link expiry</label>
+            <label for="expiry">Link expiry (backup link only)</label>
             <select id="expiry">
               <option value="0">Never expires</option>
               <option value="1">1 day</option>
@@ -214,9 +214,9 @@ footer{border-top:1px solid var(--border);margin-top:60px;padding:30px 20px;text
             </select>
           </div>
         </div>
-        <label class="check"><input type="checkbox" id="previewToggle"> Show destination preview before redirect (safety check)</label>
+        <label class="check"><input type="checkbox" id="previewToggle"> Show destination preview before redirect (safety check, backup link only)</label>
       </form>
-      <p class="note">ℹ️ Honest note: this site runs fully in your browser (no server). Your short link carries the destination inside it, so it opens for anyone, anywhere. A custom alias and click counts are saved only in <b>this browser</b> — alias links work on this device, and click numbers count clicks made from this browser.</p>
+      <p class="note">ℹ️ Short links are created through <b>is.gd</b>, so you get a truly short link like <b>https://is.gd/abc123</b>. A custom alias is yours only if it is still available on is.gd — if it is taken, we will tell you clearly. If is.gd cannot be reached, or you choose expiry / safety preview, we create a longer <b>backup link</b> from this site instead and label it clearly. History and click counts are saved only in <b>this browser</b>.</p>
     </div>
 
     <div id="tab-bulk" class="hidden">
@@ -242,6 +242,7 @@ footer{border-top:1px solid var(--border);margin-top:60px;padding:30px 20px;text
         <div style="flex:1;min-width:220px">
           <p class="dest"><b>Destination:</b><br><span id="destOut"></span></p>
           <p class="dest" id="aliasOut" style="margin-top:10px"></p>
+          <p class="dest" id="resultNote" style="margin-top:10px"></p>
         </div>
       </div>
     </div>
@@ -262,11 +263,11 @@ footer{border-top:1px solid var(--border);margin-top:60px;padding:30px 20px;text
     <div class="grid">
       <div class="feat"><span class="ico">⚡</span><h3>Instant Short Links</h3><p>Paste any long URL and get a clean short link in one click. Links work in every browser, on every device.</p></div>
       <div class="feat"><span class="ico">📱</span><h3>QR Code Generator</h3><p>Every short link comes with a QR code. Download it as PNG for posters, packaging, menus and social media.</p></div>
-      <div class="feat"><span class="ico">🏷️</span><h3>Custom Alias</h3><p>Give your link a memorable name like <b>my-shop</b> for quick access from your own browser.</p></div>
+      <div class="feat"><span class="ico">🏷️</span><h3>Custom Alias</h3><p>Give your link a memorable name like <b>is.gd/my-shop</b> — yours if the alias is still available.</p></div>
       <div class="feat"><span class="ico">📦</span><h3>Bulk URL Shortener</h3><p>Shorten dozens of links at once. Paste one URL per line and copy all short links together.</p></div>
-      <div class="feat"><span class="ico">🛡️</span><h3>Link Safety Preview</h3><p>Optionally show the real destination before redirecting, so visitors always know where a link goes.</p></div>
+      <div class="feat"><span class="ico">🛡️</span><h3>Link Safety Preview</h3><p>Optionally show the real destination before redirecting (backup link), so visitors always know where a link goes.</p></div>
       <div class="feat"><span class="ico">📊</span><h3>Click Counter</h3><p>See how many times your links were opened from this browser, with full searchable history.</p></div>
-      <div class="feat"><span class="ico">⏰</span><h3>Link Expiry</h3><p>Set links to expire after 1 day, 7 days, 30 days or a year — perfect for offers and campaigns.</p></div>
+      <div class="feat"><span class="ico">⏰</span><h3>Link Expiry</h3><p>Set backup links to expire after 1 day, 7 days, 30 days or a year — perfect for offers and campaigns.</p></div>
       <div class="feat"><span class="ico">🌙</span><h3>Dark &amp; Light Mode</h3><p>A premium animated interface that looks great day or night, on phone, tablet and desktop.</p></div>
     </div>
   </section>
@@ -297,11 +298,11 @@ footer{border-top:1px solid var(--border);margin-top:60px;padding:30px 20px;text
     <p class="sub">Everything about shortening links with LinkShort.</p>
     <div id="faqList">
       <div class="faq-item"><button class="faq-q">Is this URL shortener really free?<span class="arrow">▾</span></button><div class="faq-a"><div>Yes. LinkShort is completely free with no sign-up and no limit on how many links you create.</div></div></div>
-      <div class="faq-item"><button class="faq-q">Do my short links work for other people?<span class="arrow">▾</span></button><div class="faq-a"><div>Yes. The destination address is encoded inside the short link itself, so anyone who opens it — on any phone or computer — is redirected correctly. No server database is needed.</div></div></div>
-      <div class="faq-item"><button class="faq-q">How does the custom alias work?<span class="arrow">▾</span></button><div class="faq-a"><div>An alias like <b>my-shop</b> is saved in your own browser for quick access on this device. For sharing with others, always send the main short link, which works everywhere.</div></div></div>
+      <div class="faq-item"><button class="faq-q">Do my short links work for other people?<span class="arrow">▾</span></button><div class="faq-a"><div>Yes. Short links are created through is.gd, so they are truly short — like <b>https://is.gd/abc123</b> — and anyone who opens one, on any phone or computer, is redirected correctly.</div></div></div>
+      <div class="faq-item"><button class="faq-q">How does the custom alias work?<span class="arrow">▾</span></button><div class="faq-a"><div>Your alias becomes part of the is.gd link, like <b>https://is.gd/my-shop</b>, if that name is still available. If someone already took it, we show you the error clearly so you can pick another name.</div></div></div>
       <div class="faq-item"><button class="faq-q">Can I download a QR code for my link?<span class="arrow">▾</span></button><div class="faq-a"><div>Yes. After shortening, click “Download QR” to save a PNG QR code you can print or post anywhere.</div></div></div>
-      <div class="faq-item"><button class="faq-q">How are clicks counted?<span class="arrow">▾</span></button><div class="faq-a"><div>Clicks are counted locally in the browser that created the link. Because there is no tracking server, clicks from other people's devices are not counted here — we show you honest numbers, not invented ones.</div></div></div>
-      <div class="faq-item"><button class="faq-q">Can links expire?<span class="arrow">▾</span></button><div class="faq-a"><div>Yes. Choose an expiry of 1 day, 7 days, 30 days or 1 year when creating the link. After that date the link shows an expired message instead of redirecting.</div></div></div>
+      <div class="faq-item"><button class="faq-q">How are clicks counted?<span class="arrow">▾</span></button><div class="faq-a"><div>Your link history is saved in this browser. Click numbers here count opens of backup links from this browser — we show honest numbers, not invented ones.</div></div></div>
+      <div class="faq-item"><button class="faq-q">Can links expire?<span class="arrow">▾</span></button><div class="faq-a"><div>Yes, with a backup link. Choose an expiry of 1 day, 7 days, 30 days or 1 year and we create a backup link from this site that shows an expired message after that date. Normal is.gd short links do not expire.</div></div></div>
     </div>
   </section>
 </main>
@@ -309,7 +310,7 @@ footer{border-top:1px solid var(--border);margin-top:60px;padding:30px 20px;text
 <footer>
   <div class="logo" style="font-size:1.2rem">Link<span>Short</span></div>
   <p>Free URL Shortener · Short Links · QR Codes · Custom Alias · Bulk Shortening</p>
-  <p>Please only shorten links you have the right to share. Short links encode their destination — always check where a link goes before opening it.</p>
+  <p>Please only shorten links you have the right to share. Short links are powered by is.gd — always check where a link goes before opening it.</p>
 </footer>
 </div>
 
@@ -366,7 +367,7 @@ function renderHistory(){
   if(!links.length){box.innerHTML='<div class="empty">No links yet. Shorten your first URL above ✨</div>';return}
   box.innerHTML=links.map(function(l){
     var exp=l.expiry?('<span class="pill">expires '+new Date(l.expiry).toLocaleDateString()+'</span>'):'';
-    var al=l.alias?('<span class="pill">@'+esc(l.alias)+' (this browser)</span>'):'';
+    var al=(l.source==='backup'?'<span class="pill">backup link</span>':'<span class="pill">is.gd</span>')+(l.alias?('<span class="pill">@'+esc(l.alias)+'</span>'):'');
     return '<div class="link-item"><div class="info"><div class="short">'+esc(l.short)+'</div><div class="long">'+esc(l.long)+'</div><div class="meta">'+al+exp+'<span class="pill">👆 '+(l.clicks||0)+' clicks</span><span class="pill">'+new Date(l.created).toLocaleDateString()+'</span></div></div>'
       +'<button class="btn small" data-copy="'+esc(l.short)+'">Copy</button>'
       +'<button class="btn small ghost" data-qr="'+esc(l.short)+'">QR</button>'
@@ -377,24 +378,51 @@ function renderHistory(){
     saveLinks(loadLinks().filter(function(l){return String(l.id)!==b.getAttribute("data-del")}));
     renderHistory();renderStats();toast("Link deleted 🗑️");
   }});
-  box.querySelectorAll("[data-qr]").forEach(function(b){b.onclick=function(){showResult(b.getAttribute("data-qr"),"",null);window.scrollTo({top:0,behavior:"smooth"})}});
+  box.querySelectorAll("[data-qr]").forEach(function(b){b.onclick=function(){showResult(b.getAttribute("data-qr"),"",null,"");window.scrollTo({top:0,behavior:"smooth"})}});
 }
 function drawQr(text){
   var box=$("qrBox");box.innerHTML="";
   if(window.QRCode){new QRCode(box,{text:text,width:168,height:168,correctLevel:QRCode.CorrectLevel.M})}
   else box.innerHTML='<div style="color:#333;padding:20px;font-size:.85rem">QR library offline</div>';
 }
-function showResult(short,longUrl,alias){
+function showResult(short,longUrl,alias,note){
   $("result").classList.add("show");
   $("shortOut").value=short;$("openBtn").href=short;
   $("destOut").textContent=longUrl||"—";
-  $("aliasOut").innerHTML=alias?("Alias link (this browser only): <b>"+esc(baseUrl()+"?a="+alias)+"</b>"):"";
+  $("aliasOut").innerHTML=alias?("Custom alias: <b>@"+esc(alias)+"</b>"):"";
+  $("resultNote").textContent=note||"";
   drawQr(short);
 }
-function addLink(longUrl,alias,expiryDays,preview){
-  var made=makeShort(longUrl,expiryDays,preview),links=loadLinks();
-  var rec={id:Date.now()+Math.random(),long:longUrl,short:made.short,code:made.code,alias:alias||"",clicks:0,created:Date.now(),expiry:expiryDays>0?Date.now()+expiryDays*86400000:null};
-  links.unshift(rec);saveLinks(links);return rec;
+function saveRecord(rec){var links=loadLinks();links.unshift(rec);saveLinks(links);return rec}
+function addBackupLink(longUrl,alias,expiryDays,preview,reason){
+  var made=makeShort(longUrl,expiryDays,preview);
+  return saveRecord({id:Date.now()+Math.random(),long:longUrl,short:made.short,code:made.code,alias:alias||"",clicks:0,created:Date.now(),expiry:expiryDays>0?Date.now()+expiryDays*86400000:null,source:"backup",note:reason||""});
+}
+function isgdShorten(longUrl,alias){
+  var api="https://is.gd/create.php?format=json&url="+encodeURIComponent(longUrl);
+  if(alias)api+="&shorturl="+encodeURIComponent(alias);
+  return fetch(api).then(function(r){
+    if(!r.ok)throw new Error("network");
+    return r.json();
+  }).then(function(data){
+    if(data&&data.shorturl)return data.shorturl;
+    var err=new Error((data&&data.errormessage)||"is.gd could not shorten this link.");
+    err.isApiError=true;throw err;
+  });
+}
+/* Returns a Promise for the saved record. Rejects with err.isApiError when
+   is.gd itself refuses (e.g. alias taken) so the user sees the real reason. */
+function createLink(longUrl,alias,expiryDays,preview){
+  if(expiryDays>0||preview){
+    return Promise.resolve(addBackupLink(longUrl,alias,expiryDays,preview,
+      expiryDays>0?"Backup link (expiry chosen — is.gd links do not expire).":"Backup link (safety preview chosen)."));
+  }
+  return isgdShorten(longUrl,alias).then(function(short){
+    return saveRecord({id:Date.now()+Math.random(),long:longUrl,short:short,code:"",alias:alias||"",clicks:0,created:Date.now(),expiry:null,source:"is.gd",note:""});
+  }).catch(function(err){
+    if(err&&err.isApiError)throw err;
+    return addBackupLink(longUrl,alias,0,false,"Backup link — is.gd could not be reached, so this longer link was created instead. It still works everywhere.");
+  });
 }
 
 /* Theme */
@@ -416,10 +444,20 @@ $("shortenForm").addEventListener("submit",function(e){
   if(!url){toast("Please enter a valid URL ⚠️");return}
   var alias=$("alias").value.trim().toLowerCase();
   if(alias&&!/^[a-z0-9\-_]+$/.test(alias)){toast("Alias can only use letters, numbers, - and _ ⚠️");return}
-  if(alias&&loadLinks().some(function(l){return l.alias===alias})){toast("That alias already exists in this browser ⚠️");return}
-  var rec=addLink(url,alias,parseInt($("expiry").value,10),$("previewToggle").checked);
-  showResult(rec.short,rec.long,rec.alias);
-  renderHistory();renderStats();confetti();toast("Short link created 🎉");
+  var btn=e.target.querySelector("button[type=submit]"),oldBtn=btn.textContent;
+  btn.disabled=true;btn.textContent="Shortening…";
+  createLink(url,alias,parseInt($("expiry").value,10),$("previewToggle").checked).then(function(rec){
+    showResult(rec.short,rec.long,rec.alias,rec.note);
+    renderHistory();renderStats();confetti();
+    toast(rec.source==="backup"?"Backup link created 🎉":"Short link created 🎉");
+  }).catch(function(err){
+    toast("⚠️ "+(err&&err.message?err.message:"Could not shorten this link."));
+    $("result").classList.add("show");
+    $("shortOut").value="";$("destOut").textContent=url;
+    $("aliasOut").innerHTML=alias?("Custom alias: <b>@"+esc(alias)+"</b>"):"";
+    $("resultNote").textContent="⚠️ "+(err&&err.message?err.message:"is.gd refused this link.")+" Try a different alias, or leave the alias empty.";
+    $("qrBox").innerHTML="";
+  }).then(function(){btn.disabled=false;btn.textContent=oldBtn});
 });
 $("copyBtn").onclick=function(){copyText($("shortOut").value)};
 $("qrDownload").onclick=function(){
@@ -435,19 +473,31 @@ $("qrDownload").onclick=function(){
 $("bulkBtn").onclick=function(){
   var lines=$("bulkUrls").value.split(/\n+/).map(function(s){return s.trim()}).filter(Boolean);
   if(!lines.length){toast("Paste at least one URL ⚠️");return}
+  var btn=$("bulkBtn"),oldBtn=btn.textContent;
+  btn.disabled=true;btn.textContent="Shortening…";
   var out=[],html="";
+  var chain=Promise.resolve();
   lines.forEach(function(line){
-    var url=normalizeUrl(line);
-    if(!url){html+='<div class="link-item"><div class="info"><div class="long">⚠️ Invalid: '+esc(line)+'</div></div></div>';return}
-    var rec=addLink(url,"",0,false);out.push(rec.short);
-    html+='<div class="link-item"><div class="info"><div class="short">'+esc(rec.short)+'</div><div class="long">'+esc(rec.long)+'</div></div><button class="btn small" data-copy="'+esc(rec.short)+'">Copy</button></div>';
+    chain=chain.then(function(){
+      var url=normalizeUrl(line);
+      if(!url){html+='<div class="link-item"><div class="info"><div class="long">⚠️ Invalid: '+esc(line)+'</div></div></div>';return}
+      return createLink(url,"",0,false).then(function(rec){
+        out.push(rec.short);
+        html+='<div class="link-item"><div class="info"><div class="short">'+esc(rec.short)+'</div><div class="long">'+esc(rec.long)+(rec.source==="backup"?" (backup link)":"")+'</div></div><button class="btn small" data-copy="'+esc(rec.short)+'">Copy</button></div>';
+      }).catch(function(err){
+        html+='<div class="link-item"><div class="info"><div class="long">⚠️ '+esc(line)+" — "+esc(err&&err.message?err.message:"failed")+'</div></div></div>';
+      });
+    });
   });
-  $("bulkResults").innerHTML=html;
-  $("bulkResults").querySelectorAll("[data-copy]").forEach(function(b){b.onclick=function(){copyText(b.getAttribute("data-copy"))}});
-  $("bulkCopy").disabled=!out.length;
-  $("bulkCopy").onclick=function(){copyText(out.join("\n"),out.length+" short links copied ✅")};
-  renderHistory();renderStats();confetti();
-  toast(out.length+" link(s) shortened 🎉");
+  chain.then(function(){
+    $("bulkResults").innerHTML=html;
+    $("bulkResults").querySelectorAll("[data-copy]").forEach(function(b){b.onclick=function(){copyText(b.getAttribute("data-copy"))}});
+    $("bulkCopy").disabled=!out.length;
+    $("bulkCopy").onclick=function(){copyText(out.join("\n"),out.length+" short links copied ✅")};
+    renderHistory();renderStats();confetti();
+    toast(out.length+" link(s) shortened 🎉");
+    btn.disabled=false;btn.textContent=oldBtn;
+  });
 };
 
 $("searchBox").addEventListener("input",renderHistory);
