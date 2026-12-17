@@ -413,7 +413,14 @@ function apiShorten(host,longUrl,alias){
 function isgdShorten(longUrl,alias){
   return apiShorten("is.gd",longUrl,alias).catch(function(err){
     if(err&&err.isApiError&&alias)throw err;
-    return apiShorten("v.gd",longUrl,alias);
+    return fetch("https://clck.ru/--?url="+encodeURIComponent(longUrl)).then(function(r){
+      if(!r.ok)throw new Error("network");
+      return r.text();
+    }).then(function(t){
+      t=(t||"").trim();
+      if(t.indexOf("http")===0)return t;
+      throw new Error("network");
+    });
   });
 }
 /* Returns a Promise for the saved record. Rejects with err.isApiError when
