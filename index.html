@@ -398,16 +398,22 @@ function addBackupLink(longUrl,alias,expiryDays,preview,reason){
   var made=makeShort(longUrl,expiryDays,preview);
   return saveRecord({id:Date.now()+Math.random(),long:longUrl,short:made.short,code:made.code,alias:alias||"",clicks:0,created:Date.now(),expiry:expiryDays>0?Date.now()+expiryDays*86400000:null,source:"backup",note:reason||""});
 }
-function isgdShorten(longUrl,alias){
-  var api="https://is.gd/create.php?format=json&url="+encodeURIComponent(longUrl);
+function apiShorten(host,longUrl,alias){
+  var api="https://"+host+"/create.php?format=json&url="+encodeURIComponent(longUrl);
   if(alias)api+="&shorturl="+encodeURIComponent(alias);
   return fetch(api).then(function(r){
     if(!r.ok)throw new Error("network");
     return r.json();
   }).then(function(data){
     if(data&&data.shorturl)return data.shorturl;
-    var err=new Error((data&&data.errormessage)||"is.gd could not shorten this link.");
+    var err=new Error((data&&data.errormessage)||"Could not shorten this link.");
     err.isApiError=true;throw err;
+  });
+}
+function isgdShorten(longUrl,alias){
+  return apiShorten("is.gd",longUrl,alias).catch(function(err){
+    if(err&&err.isApiError&&alias)throw err;
+    return apiShorten("v.gd",longUrl,alias);
   });
 }
 /* Returns a Promise for the saved record. Rejects with err.isApiError when
