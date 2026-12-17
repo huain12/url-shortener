@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free URL Shortener — Shorten Links, QR Codes &amp; Custom Alias | LinkShort</title>
+<meta name="description" content="Free URL shortener to shorten long links instantly. Create short URLs with QR codes, custom alias, bulk link shortening, click tracking and link history. No sign-up needed.">
+<meta name="keywords" content="url shortener, link shortener, shorten url, short link generator, free url shortener, qr code generator, custom alias, bulk url shortener, link tracker, short url maker">
+<meta name="robots" content="index, follow">
+<meta name="author" content="LinkShort">
+<meta name="theme-color" content="#6d28d9">
+<link rel="canonical" href="https://huain12.github.io/url-shortener/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free URL Shortener — Shorten Links &amp; QR Codes | LinkShort">
+<meta property="og:description" content="Shorten long URLs instantly, generate QR codes, use custom aliases and shorten links in bulk. Free, fast, no sign-up.">
+<meta property="og:url" content="https://huain12.github.io/url-shortener/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free URL Shortener | LinkShort">
+<meta name="twitter:description" content="Shorten links, make QR codes and custom aliases free. No sign-up.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236d28d9'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EL%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"LinkShort URL Shortener","url":"https://huain12.github.io/url-shortener/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free URL shortener with QR codes, custom alias, bulk shortening and local click tracking."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is this URL shortener free?","acceptedAnswer":{"@type":"Answer","text":"Yes. LinkShort is completely free and needs no sign-up. Paste a long URL and get a short link instantly."}},
+{"@type":"Question","name":"Do short links work for everyone?","acceptedAnswer":{"@type":"Answer","text":"Yes. The destination is encoded inside the short link itself, so it opens in any browser without a server database."}},
+{"@type":"Question","name":"Can I create a QR code for my short link?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every short link gets a QR code you can download as a PNG image."}},
+{"@type":"Question","name":"Can I shorten many links at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use the bulk shortener to paste multiple URLs, one per line, and shorten them all together."}}
+]}
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0b0714;--card:rgba(255,255,255,.06);--card2:rgba(255,255,255,.09);--text:#f5f3ff;--muted:#d6cff5;--accent:#8b5cf6;--accent2:#ec4899;--accent3:#06b6d4;--border:rgba(255,255,255,.12);--input:rgba(255,255,255,.08);--shadow:0 20px 60px rgba(0,0,0,.45)}
+html[data-theme="light"]{--bg:#f4f1ff;--card:rgba(255,255,255,.75);--card2:#fff;--text:#1e1b3a;--muted:#5b5480;--border:rgba(109,40,217,.16);--input:#fff;--shadow:0 20px 50px rgba(109,40,217,.16)}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;transition:background .4s,color .4s}
+.bg-anim{position:fixed;inset:0;z-index:-2;background:linear-gradient(120deg,#1b0738,#4a0e4e,#082f49,#1b0738);background-size:300% 300%;animation:gradMove 16s ease infinite}
+html[data-theme="light"] .bg-anim{background:linear-gradient(120deg,#ddd6fe,#fbcfe8,#bae6fd,#ddd6fe);background-size:300% 300%}
+@keyframes gradMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.shape{position:fixed;border-radius:50%;filter:blur(2px);opacity:.35;z-index:-1;animation:floaty 9s ease-in-out infinite;pointer-events:none}
+.shape.s1{width:180px;height:180px;background:radial-gradient(circle at 30% 30%,#c4b5fd,#6d28d9);top:8%;left:-50px}
+.shape.s2{width:120px;height:120px;background:radial-gradient(circle at 30% 30%,#f9a8d4,#db2777);top:55%;right:-30px;animation-delay:-3s}
+.shape.s3{width:90px;height:90px;background:radial-gradient(circle at 30% 30%,#67e8f9,#0891b2);bottom:6%;left:12%;animation-delay:-6s}
+.shape.s4{width:60px;height:60px;background:radial-gradient(circle at 30% 30%,#fde68a,#d97706);top:22%;right:14%;animation-delay:-1.5s}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-34px) rotate(12deg)}}
+header{max-width:1120px;margin:0 auto;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:1.55rem;font-weight:800;letter-spacing:-.5px}
+.logo span{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:16px;align-items:center}
+nav a{color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:600;transition:color .2s}
+nav a:hover{color:var(--text)}
+.theme-btn{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:.9rem;transition:transform .2s}
+.theme-btn:hover{transform:scale(1.06)}
+main{max-width:1120px;margin:0 auto;padding:10px 20px 60px}
+.hero{text-align:center;padding:44px 0 26px}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.badge{display:inline-block;background:var(--card);border:1px solid var(--border);border-radius:999px;padding:6px 16px;font-size:.82rem;color:var(--muted);margin-bottom:18px;animation:pulseGlow 2.6s ease-in-out infinite}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 rgba(139,92,246,0)}50%{box-shadow:0 0 22px rgba(139,92,246,.45)}}
+h1{font-size:clamp(2rem,5.4vw,3.4rem);line-height:1.12;font-weight:800;letter-spacing:-1px}
+h1 .grad{background:linear-gradient(90deg,#a78bfa,#f472b6,#22d3ee,#a78bfa);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:220% center}}
+.hero p{color:var(--muted);max-width:640px;margin:16px auto 0;font-size:1.05rem;line-height:1.6}
+.card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:26px;box-shadow:var(--shadow);backdrop-filter:blur(14px)}
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.tab{background:transparent;border:1px solid var(--border);color:var(--muted);padding:9px 18px;border-radius:999px;cursor:pointer;font-weight:700;font-size:.92rem;transition:all .25s}
+.tab.active{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border-color:transparent;transform:translateY(-1px)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input[type=url],input[type=text],textarea,select{background:var(--input);border:1px solid var(--border);color:var(--text);border-radius:14px;padding:15px 16px;font-size:1rem;outline:none;transition:border .2s,box-shadow .2s;font-family:inherit}
+input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(139,92,246,.22)}
+#longUrl{flex:1;min-width:220px}
+textarea{width:100%;min-height:120px;resize:vertical}
+.btn{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border:none;border-radius:14px;padding:15px 28px;font-size:1rem;font-weight:800;cursor:pointer;transition:transform .18s,box-shadow .18s;box-shadow:0 10px 26px rgba(219,39,119,.35)}
+.btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 14px 34px rgba(219,39,119,.5)}
+.btn:active{transform:scale(.97)}
+.btn.small{padding:9px 16px;font-size:.88rem;border-radius:10px}
+.btn.ghost{background:var(--card2);color:var(--text);border:1px solid var(--border);box-shadow:none}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:14px}
+.options label{font-size:.82rem;color:var(--muted);font-weight:700;display:block;margin-bottom:6px}
+.options input,.options select{width:100%;padding:12px 14px;font-size:.95rem}
+.check{display:flex;align-items:center;gap:9px;margin-top:16px;color:var(--muted);font-size:.92rem;cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--accent)}
+.note{font-size:.84rem;color:var(--muted);margin-top:14px;line-height:1.55}
+.result{display:none;margin-top:20px;background:var(--card2);border:1px solid var(--border);border-radius:18px;padding:20px;animation:pop .45s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+.result.show{display:block}
+.short-line{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.short-line input{flex:1;min-width:200px;font-weight:700;color:var(--accent3)}
+html[data-theme="light"] .short-line input{color:#6d28d9}
+.result-flex{display:flex;gap:22px;flex-wrap:wrap;margin-top:16px;align-items:flex-start}
+#qrBox{background:#fff;padding:12px;border-radius:14px;line-height:0}
+.dest{color:var(--muted);font-size:.9rem;word-break:break-all;line-height:1.55}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:26px 0}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:22px;text-align:center;backdrop-filter:blur(12px);transition:transform .25s}
+.stat:hover{transform:translateY(-5px)}
+.stat .num{font-size:2.2rem;font-weight:800;background:linear-gradient(90deg,#a78bfa,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .lbl{color:var(--muted);font-size:.9rem;margin-top:4px;font-weight:600}
+section{margin-top:52px}
+h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800;letter-spacing:-.5px;text-align:center;margin-bottom:10px}
+.sub{text-align:center;color:var(--muted);max-width:620px;margin:0 auto 26px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.feat{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px;backdrop-filter:blur(12px);transition:transform .25s,box-shadow .25s}
+.feat:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:var(--shadow)}
+.feat .ico{font-size:2rem;margin-bottom:12px;display:inline-block;animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.feat h3{font-size:1.08rem;margin-bottom:8px}
+.feat p{color:var(--muted);font-size:.93rem;line-height:1.6}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:step}
+.step{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px;text-align:center;backdrop-filter:blur(12px)}
+.step .n{width:46px;height:46px;margin:0 auto 12px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:800;font-size:1.2rem;display:flex;align-items:center;justify-content:center;animation:pulseGlow 2.6s infinite}
+.step p{color:var(--muted);font-size:.93rem;line-height:1.6}
+.history-head{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:16px}
+.history-head h2{text-align:left;margin:0}
+#searchBox{min-width:220px;padding:12px 16px}
+.link-item{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;margin-bottom:12px;backdrop-filter:blur(12px);animation:rise .5s ease both}
+.link-item .info{flex:1;min-width:200px}
+.link-item .short{font-weight:800;word-break:break-all}
+.link-item .long{color:var(--muted);font-size:.86rem;word-break:break-all;margin-top:3px}
+.link-item .meta{color:var(--muted);font-size:.8rem;margin-top:5px}
+.pill{display:inline-block;background:rgba(139,92,246,.2);border:1px solid var(--border);border-radius:999px;padding:2px 10px;font-size:.76rem;font-weight:700;margin-right:6px}
+.empty{text-align:center;color:var(--muted);padding:34px 10px}
+.faq-item{background:var(--card);border:1px solid var(--border);border-radius:16px;margin-bottom:12px;overflow:hidden;backdrop-filter:blur(12px)}
+.faq-q{width:100%;text-align:left;background:none;border:none;color:var(--text);font-size:1rem;font-weight:700;padding:18px 20px;cursor:pointer;display:flex;justify-content:space-between;gap:12px;font-family:inherit}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease;color:var(--muted);line-height:1.65;font-size:.95rem}
+.faq-a div{padding:0 20px 18px}
+.faq-item.open .faq-a{max-height:260px}
+.faq-item .arrow{transition:transform .3s}
+.faq-item.open .arrow{transform:rotate(180deg)}
+.ad-slot{margin:26px auto;max-width:1120px}
+footer{border-top:1px solid var(--border);margin-top:60px;padding:30px 20px;text-align:center;color:var(--muted);font-size:.9rem;line-height:1.8}
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,90px);background:#1e1b3a;color:#fff;border:1px solid rgba(255,255,255,.25);padding:13px 24px;border-radius:999px;font-weight:700;z-index:99;transition:transform .4s cubic-bezier(.2,1.4,.4,1);box-shadow:0 16px 40px rgba(0,0,0,.4);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:98}
+.redirect-wrap{min-height:82vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.redirect-card{background:var(--card);border:1px solid var(--border);border-radius:26px;padding:42px 34px;text-align:center;max-width:520px;width:100%;box-shadow:var(--shadow);backdrop-filter:blur(14px);animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
+.spinner{width:64px;height:64px;margin:0 auto 20px;border-radius:50%;border:6px solid var(--border);border-top-color:var(--accent2);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bar{height:8px;background:var(--border);border-radius:99px;overflow:hidden;margin:20px 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));border-radius:99px;transition:width .1s linear}
+.hidden{display:none!important}
+@media(max-width:640px){nav a{display:none}.card{padding:20px}.btn{width:100%}.short-line .btn{width:auto;flex:1}header{padding:14px 16px}main{padding:6px 14px 50px}}
+</style>
+</head>
+<body>
+<div class="bg-anim"></div>
+<div class="shape s1"></div><div class="shape s2"></div><div class="shape s3"></div><div class="shape s4"></div>
+<canvas id="confetti"></canvas>
+
+<!-- Redirect view -->
+<div id="redirectView" class="hidden">
+  <div class="redirect-wrap">
+    <div class="redirect-card">
+      <div class="spinner" id="redirSpinner"></div>
+      <h1 style="font-size:1.7rem">Taking you to your link…</h1>
+      <p class="dest" id="redirDest" style="margin-top:14px"></p>
+      <div class="bar"><i id="redirBar"></i></div>
+      <p class="note" id="redirMsg">Please wait a moment.</p>
+      <div class="row" style="justify-content:center;margin-top:18px">
+        <button class="btn" id="redirGo">Continue now</button>
+        <a class="btn ghost" href="./" style="text-decoration:none;display:inline-flex;align-items:center">Make my own short link</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Main view -->
+<div id="mainView">
+<header>
+  <div class="logo">Link<span>Short</span></div>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#history">My Links</a>
+    <a href="#faq">FAQ</a>
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle dark light mode">☀️ Light</button>
+  </nav>
+</header>
+
+<!-- Adsterra slot: code approval ke baad -->
+<div class="ad-slot" id="adHeader"></div>
+
+<main>
+  <div class="hero">
+    <div class="badge">✨ Free forever · No sign-up · Works everywhere</div>
+    <h1>Shorten long links.<br><span class="grad">Share them anywhere.</span></h1>
+    <p>LinkShort is a free URL shortener that turns long, messy URLs into clean short links with QR codes, custom aliases and bulk shortening — in one click.</p>
+  </div>
+
+  <div class="card">
+    <div class="tabs">
+      <button class="tab active" data-tab="single">🔗 Single Link</button>
+      <button class="tab" data-tab="bulk">📦 Bulk Shortener</button>
+    </div>
+
+    <div id="tab-single">
+      <form id="shortenForm">
+        <div class="row">
+          <input type="url" id="longUrl" placeholder="Paste your long URL here… e.g. https://example.com/very/long/page" required>
+          <button class="btn" type="submit">Shorten URL ⚡</button>
+        </div>
+        <div class="options">
+          <div>
+            <label for="alias">Custom alias (optional, this browser only)</label>
+            <input type="text" id="alias" placeholder="my-link" maxlength="40" pattern="[A-Za-z0-9\-_]+">
+          </div>
+          <div>
+            <label for="expiry">Link expiry</label>
+            <select id="expiry">
+              <option value="0">Never expires</option>
+              <option value="1">1 day</option>
+              <option value="7">7 days</option>
+              <option value="30">30 days</option>
+              <option value="365">1 year</option>
+            </select>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="previewToggle"> Show destination preview before redirect (safety check)</label>
+      </form>
+      <p class="note">ℹ️ Honest note: this site runs fully in your browser (no server). Your short link carries the destination inside it, so it opens for anyone, anywhere. A custom alias and click counts are saved only in <b>this browser</b> — alias links work on this device, and click numbers count clicks made from this browser.</p>
+    </div>
+
+    <div id="tab-bulk" class="hidden">
+      <textarea id="bulkUrls" placeholder="Paste multiple URLs, one per line…&#10;https://example.com/page-one&#10;https://example.com/page-two"></textarea>
+      <div class="row" style="margin-top:12px">
+        <button class="btn" id="bulkBtn">Shorten All ⚡</button>
+        <button class="btn ghost" id="bulkCopy" disabled>Copy all short links</button>
+      </div>
+      <div id="bulkResults" style="margin-top:16px"></div>
+    </div>
+
+    <div class="result" id="result">
+      <div class="short-line">
+        <input type="text" id="shortOut" readonly>
+        <button class="btn small" id="copyBtn">📋 Copy</button>
+        <a class="btn small ghost" id="openBtn" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Open ↗</a>
+      </div>
+      <div class="result-flex">
+        <div>
+          <div id="qrBox"></div>
+          <button class="btn small ghost" id="qrDownload" style="margin-top:10px">⬇ Download QR</button>
+        </div>
+        <div style="flex:1;min-width:220px">
+          <p class="dest"><b>Destination:</b><br><span id="destOut"></span></p>
+          <p class="dest" id="aliasOut" style="margin-top:10px"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Adsterra slot: code approval ke baad -->
+  <div class="ad-slot" id="adContent"></div>
+
+  <div class="stats">
+    <div class="stat"><div class="num" id="statLinks">0</div><div class="lbl">Links created (this browser)</div></div>
+    <div class="stat"><div class="num" id="statClicks">0</div><div class="lbl">Clicks tracked (this browser)</div></div>
+    <div class="stat"><div class="num" id="statQr">0</div><div class="lbl">QR codes ready</div></div>
+  </div>
+
+  <section id="features">
+    <h2>Premium features, free forever</h2>
+    <p class="sub">Everything you need to shorten, brand and share links — no account, no limits on creating links.</p>
+    <div class="grid">
+      <div class="feat"><span class="ico">⚡</span><h3>Instant Short Links</h3><p>Paste any long URL and get a clean short link in one click. Links work in every browser, on every device.</p></div>
+      <div class="feat"><span class="ico">📱</span><h3>QR Code Generator</h3><p>Every short link comes with a QR code. Download it as PNG for posters, packaging, menus and social media.</p></div>
+      <div class="feat"><span class="ico">🏷️</span><h3>Custom Alias</h3><p>Give your link a memorable name like <b>my-shop</b> for quick access from your own browser.</p></div>
+      <div class="feat"><span class="ico">📦</span><h3>Bulk URL Shortener</h3><p>Shorten dozens of links at once. Paste one URL per line and copy all short links together.</p></div>
+      <div class="feat"><span class="ico">🛡️</span><h3>Link Safety Preview</h3><p>Optionally show the real destination before redirecting, so visitors always know where a link goes.</p></div>
+      <div class="feat"><span class="ico">📊</span><h3>Click Counter</h3><p>See how many times your links were opened from this browser, with full searchable history.</p></div>
+      <div class="feat"><span class="ico">⏰</span><h3>Link Expiry</h3><p>Set links to expire after 1 day, 7 days, 30 days or a year — perfect for offers and campaigns.</p></div>
+      <div class="feat"><span class="ico">🌙</span><h3>Dark &amp; Light Mode</h3><p>A premium animated interface that looks great day or night, on phone, tablet and desktop.</p></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How the URL shortener works</h2>
+    <p class="sub">Three simple steps. No sign-up, no waiting.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Paste your long URL</h3><p>Drop any long link into the box above — product pages, videos, documents, anything.</p></div>
+      <div class="step"><div class="n">2</div><h3>Click Shorten</h3><p>LinkShort instantly creates your short link and QR code. Add an alias or expiry if you like.</p></div>
+      <div class="step"><div class="n">3</div><h3>Copy &amp; share</h3><p>Share the short link or QR code anywhere — WhatsApp, Instagram, YouTube, print. It just works.</p></div>
+    </div>
+  </section>
+
+  <section id="history">
+    <div class="history-head">
+      <h2>My Links</h2>
+      <input type="text" id="searchBox" placeholder="🔍 Search my links…">
+    </div>
+    <div id="historyList"></div>
+  </section>
+
+  <!-- Adsterra slot: code approval ke baad -->
+  <div class="ad-slot" id="adFooter"></div>
+
+  <section id="faq">
+    <h2>Frequently asked questions</h2>
+    <p class="sub">Everything about shortening links with LinkShort.</p>
+    <div id="faqList">
+      <div class="faq-item"><button class="faq-q">Is this URL shortener really free?<span class="arrow">▾</span></button><div class="faq-a"><div>Yes. LinkShort is completely free with no sign-up and no limit on how many links you create.</div></div></div>
+      <div class="faq-item"><button class="faq-q">Do my short links work for other people?<span class="arrow">▾</span></button><div class="faq-a"><div>Yes. The destination address is encoded inside the short link itself, so anyone who opens it — on any phone or computer — is redirected correctly. No server database is needed.</div></div></div>
+      <div class="faq-item"><button class="faq-q">How does the custom alias work?<span class="arrow">▾</span></button><div class="faq-a"><div>An alias like <b>my-shop</b> is saved in your own browser for quick access on this device. For sharing with others, always send the main short link, which works everywhere.</div></div></div>
+      <div class="faq-item"><button class="faq-q">Can I download a QR code for my link?<span class="arrow">▾</span></button><div class="faq-a"><div>Yes. After shortening, click “Download QR” to save a PNG QR code you can print or post anywhere.</div></div></div>
+      <div class="faq-item"><button class="faq-q">How are clicks counted?<span class="arrow">▾</span></button><div class="faq-a"><div>Clicks are counted locally in the browser that created the link. Because there is no tracking server, clicks from other people's devices are not counted here — we show you honest numbers, not invented ones.</div></div></div>
+      <div class="faq-item"><button class="faq-q">Can links expire?<span class="arrow">▾</span></button><div class="faq-a"><div>Yes. Choose an expiry of 1 day, 7 days, 30 days or 1 year when creating the link. After that date the link shows an expired message instead of redirecting.</div></div></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="logo" style="font-size:1.2rem">Link<span>Short</span></div>
+  <p>Free URL Shortener · Short Links · QR Codes · Custom Alias · Bulk Shortening</p>
+  <p>Please only shorten links you have the right to share. Short links encode their destination — always check where a link goes before opening it.</p>
+</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function(){
+"use strict";
+var LS_KEY="linkshort_links_v1", THEME_KEY="linkshort_theme";
+function $(id){return document.getElementById(id)}
+function b64urlEncode(str){var bytes=new TextEncoder().encode(str),bin="";bytes.forEach(function(b){bin+=String.fromCharCode(b)});return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function b64urlDecode(code){code=code.replace(/-/g,"+").replace(/_/g,"/");while(code.length%4)code+="=";var bin=atob(code),bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new TextDecoder().decode(bytes)}
+function normalizeUrl(u){u=(u||"").trim();if(!u)return null;if(!/^https?:\/\//i.test(u))u="https://"+u;try{var p=new URL(u);if(!p.hostname.includes("."))return null;return p.href}catch(e){return null}}
+function baseUrl(){return location.origin+location.pathname}
+function makeShort(longUrl,expiryDays,preview){
+  var payload={u:longUrl};
+  if(expiryDays>0)payload.e=Date.now()+expiryDays*86400000;
+  var code=b64urlEncode(JSON.stringify(payload));
+  return {code:code,short:baseUrl()+"?s="+code+(preview?"&p=1":"")};
+}
+function loadLinks(){try{return JSON.parse(localStorage.getItem(LS_KEY))||[]}catch(e){return[]}}
+function saveLinks(l){localStorage.setItem(LS_KEY,JSON.stringify(l))}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2600)}
+function copyText(txt,msg){
+  function done(){toast(msg||"Copied to clipboard ✅")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(function(){fallback()})}else fallback();
+  function fallback(){var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}ta.remove();done()}
+}
+function confetti(){
+  var c=$("confetti"),ctx=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+  var colors=["#8b5cf6","#ec4899","#06b6d4","#f59e0b","#22c55e"],parts=[];
+  for(var i=0;i<130;i++)parts.push({x:innerWidth/2+(Math.random()-.5)*320,y:innerHeight*0.42,vx:(Math.random()-.5)*13,vy:-Math.random()*11-4,s:Math.random()*8+4,col:colors[i%colors.length],r:Math.random()*Math.PI,vr:(Math.random()-.5)*.3});
+  var start=performance.now();
+  (function frame(now){
+    ctx.clearRect(0,0,c.width,c.height);
+    parts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.32;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.col;ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.62);ctx.restore()});
+    if(now-start<1900)requestAnimationFrame(frame);else ctx.clearRect(0,0,c.width,c.height);
+  })(start);
+}
+function animateNum(el,target){
+  var from=parseInt(el.textContent.replace(/\D/g,""))||0,t0=performance.now();
+  (function step(now){var k=Math.min(1,(now-t0)/700);el.textContent=Math.round(from+(target-from)*k).toLocaleString();if(k<1)requestAnimationFrame(step)})(t0);
+}
+function renderStats(){
+  var links=loadLinks(),clicks=links.reduce(function(a,l){return a+(l.clicks||0)},0);
+  animateNum($("statLinks"),links.length);animateNum($("statClicks"),clicks);animateNum($("statQr"),links.length);
+}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function renderHistory(){
+  var q=($("searchBox").value||"").toLowerCase(),links=loadLinks().filter(function(l){
+    return !q||l.long.toLowerCase().includes(q)||l.short.toLowerCase().includes(q)||(l.alias||"").toLowerCase().includes(q);
+  });
+  var box=$("historyList");
+  if(!links.length){box.innerHTML='<div class="empty">No links yet. Shorten your first URL above ✨</div>';return}
+  box.innerHTML=links.map(function(l){
+    var exp=l.expiry?('<span class="pill">expires '+new Date(l.expiry).toLocaleDateString()+'</span>'):'';
+    var al=l.alias?('<span class="pill">@'+esc(l.alias)+' (this browser)</span>'):'';
+    return '<div class="link-item"><div class="info"><div class="short">'+esc(l.short)+'</div><div class="long">'+esc(l.long)+'</div><div class="meta">'+al+exp+'<span class="pill">👆 '+(l.clicks||0)+' clicks</span><span class="pill">'+new Date(l.created).toLocaleDateString()+'</span></div></div>'
+      +'<button class="btn small" data-copy="'+esc(l.short)+'">Copy</button>'
+      +'<button class="btn small ghost" data-qr="'+esc(l.short)+'">QR</button>'
+      +'<button class="btn small ghost" data-del="'+l.id+'">Delete</button></div>';
+  }).join("");
+  box.querySelectorAll("[data-copy]").forEach(function(b){b.onclick=function(){copyText(b.getAttribute("data-copy"))}});
+  box.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){
+    saveLinks(loadLinks().filter(function(l){return String(l.id)!==b.getAttribute("data-del")}));
+    renderHistory();renderStats();toast("Link deleted 🗑️");
+  }});
+  box.querySelectorAll("[data-qr]").forEach(function(b){b.onclick=function(){showResult(b.getAttribute("data-qr"),"",null);window.scrollTo({top:0,behavior:"smooth"})}});
+}
+function drawQr(text){
+  var box=$("qrBox");box.innerHTML="";
+  if(window.QRCode){new QRCode(box,{text:text,width:168,height:168,correctLevel:QRCode.CorrectLevel.M})}
+  else box.innerHTML='<div style="color:#333;padding:20px;font-size:.85rem">QR library offline</div>';
+}
+function showResult(short,longUrl,alias){
+  $("result").classList.add("show");
+  $("shortOut").value=short;$("openBtn").href=short;
+  $("destOut").textContent=longUrl||"—";
+  $("aliasOut").innerHTML=alias?("Alias link (this browser only): <b>"+esc(baseUrl()+"?a="+alias)+"</b>"):"";
+  drawQr(short);
+}
+function addLink(longUrl,alias,expiryDays,preview){
+  var made=makeShort(longUrl,expiryDays,preview),links=loadLinks();
+  var rec={id:Date.now()+Math.random(),long:longUrl,short:made.short,code:made.code,alias:alias||"",clicks:0,created:Date.now(),expiry:expiryDays>0?Date.now()+expiryDays*86400000:null};
+  links.unshift(rec);saveLinks(links);return rec;
+}
+
+/* Theme */
+function applyTheme(t){document.documentElement.setAttribute("data-theme",t);$("themeBtn").textContent=t==="dark"?"☀️ Light":"🌙 Dark";localStorage.setItem(THEME_KEY,t)}
+applyTheme(localStorage.getItem(THEME_KEY)||"dark");
+$("themeBtn").onclick=function(){applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark")};
+
+/* Tabs */
+document.querySelectorAll(".tab").forEach(function(tab){tab.onclick=function(){
+  document.querySelectorAll(".tab").forEach(function(t){t.classList.remove("active")});tab.classList.add("active");
+  $("tab-single").classList.toggle("hidden",tab.dataset.tab!=="single");
+  $("tab-bulk").classList.toggle("hidden",tab.dataset.tab!=="bulk");
+}});
+
+/* Single shorten */
+$("shortenForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var url=normalizeUrl($("longUrl").value);
+  if(!url){toast("Please enter a valid URL ⚠️");return}
+  var alias=$("alias").value.trim().toLowerCase();
+  if(alias&&!/^[a-z0-9\-_]+$/.test(alias)){toast("Alias can only use letters, numbers, - and _ ⚠️");return}
+  if(alias&&loadLinks().some(function(l){return l.alias===alias})){toast("That alias already exists in this browser ⚠️");return}
+  var rec=addLink(url,alias,parseInt($("expiry").value,10),$("previewToggle").checked);
+  showResult(rec.short,rec.long,rec.alias);
+  renderHistory();renderStats();confetti();toast("Short link created 🎉");
+});
+$("copyBtn").onclick=function(){copyText($("shortOut").value)};
+$("qrDownload").onclick=function(){
+  var img=$("qrBox").querySelector("img"),canvas=$("qrBox").querySelector("canvas"),a=document.createElement("a");
+  a.download="linkshort-qr.png";
+  if(canvas)a.href=canvas.toDataURL("image/png");
+  else if(img)a.href=img.src;
+  else{toast("QR not ready yet ⚠️");return}
+  a.click();toast("QR code downloaded ⬇");
+};
+
+/* Bulk */
+$("bulkBtn").onclick=function(){
+  var lines=$("bulkUrls").value.split(/\n+/).map(function(s){return s.trim()}).filter(Boolean);
+  if(!lines.length){toast("Paste at least one URL ⚠️");return}
+  var out=[],html="";
+  lines.forEach(function(line){
+    var url=normalizeUrl(line);
+    if(!url){html+='<div class="link-item"><div class="info"><div class="long">⚠️ Invalid: '+esc(line)+'</div></div></div>';return}
+    var rec=addLink(url,"",0,false);out.push(rec.short);
+    html+='<div class="link-item"><div class="info"><div class="short">'+esc(rec.short)+'</div><div class="long">'+esc(rec.long)+'</div></div><button class="btn small" data-copy="'+esc(rec.short)+'">Copy</button></div>';
+  });
+  $("bulkResults").innerHTML=html;
+  $("bulkResults").querySelectorAll("[data-copy]").forEach(function(b){b.onclick=function(){copyText(b.getAttribute("data-copy"))}});
+  $("bulkCopy").disabled=!out.length;
+  $("bulkCopy").onclick=function(){copyText(out.join("\n"),out.length+" short links copied ✅")};
+  renderHistory();renderStats();confetti();
+  toast(out.length+" link(s) shortened 🎉");
+};
+
+$("searchBox").addEventListener("input",renderHistory);
+document.querySelectorAll(".faq-q").forEach(function(q){q.onclick=function(){q.parentElement.classList.toggle("open")}});
+
+/* Redirect handling */
+function handleRedirect(){
+  var params=new URLSearchParams(location.search);
+  var code=params.get("s")||(location.hash.length>1?location.hash.slice(1):null);
+  var alias=params.get("a");
+  var dest=null,expired=false,preview=params.get("p")==="1";
+  if(alias){
+    var found=loadLinks().find(function(l){return l.alias===alias.toLowerCase()});
+    if(found){dest=found.long;countClick(found.id)}
+    else{showRedirectError("This alias was created in another browser, so it cannot be opened here. Please ask the sender for the main short link.");return true}
+  }else if(code){
+    try{
+      var payload=JSON.parse(b64urlDecode(code));
+      dest=normalizeUrl(payload.u);
+      if(payload.e&&Date.now()>payload.e)expired=true;
+      var rec=loadLinks().find(function(l){return l.code===code});
+      if(rec)countClick(rec.id);
+    }catch(e){dest=null}
+    if(!dest){showRedirectError("This short link looks broken or incomplete. Please check the link and try again.");return true}
+  }else return false;
+
+  $("mainView").classList.add("hidden");$("redirectView").classList.remove("hidden");
+  document.title="Redirecting… | LinkShort";
+  if(expired){
+    $("redirSpinner").style.display="none";
+    $("redirDest").textContent="⏰ This link has expired.";
+    $("redirMsg").textContent="The owner set an expiry date for this link, and it has passed.";
+    $("redirGo").style.display="none";return true;
+  }
+  $("redirDest").innerHTML="Destination:<br><b>"+esc(dest)+"</b>";
+  $("redirGo").onclick=function(){location.href=dest};
+  if(preview){
+    $("redirSpinner").style.display="none";
+    $("redirMsg").textContent="Safety preview: check the destination above, then continue when ready.";
+    $("redirBar").style.width="100%";
+  }else{
+    var t0=performance.now(),wait=1400;
+    (function tick(now){var k=Math.min(1,(now-t0)/wait);$("redirBar").style.width=(k*100)+"%";if(k<1)requestAnimationFrame(tick);else location.href=dest})(t0);
+  }
+  return true;
+}
+function countClick(id){var links=loadLinks(),l=links.find(function(x){return x.id===id});if(l){l.clicks=(l.clicks||0)+1;saveLinks(links)}}
+function showRedirectError(msg){
+  $("mainView").classList.add("hidden");$("redirectView").classList.remove("hidden");
+  $("redirSpinner").style.display="none";$("redirDest").textContent="⚠️ "+msg;
+  $("redirMsg").textContent="";$("redirGo").style.display="none";
+}
+
+if(!handleRedirect()){renderHistory();renderStats()}
+})();
+</script>
+</body>
+</html>
